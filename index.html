@@ -1,3 +1,4 @@
+<!-- CHANGELOG: 2026-07-10 — Primeira entrada schema v2: dispatch v1/v2 com normalização semântica e players para mensagem/podcast do dia. -->
 <!-- CHANGELOG: 2026-04-10 — Print stylesheet: @media print esconde canvas, password gate, chat widget, reading-progress bar, e fav-fab; formata conteúdo em preto-sobre-branco com margens limpas; remove box-shadows e backdrop-filters para compatibilidade de impressão; cada cena de trânsito exibe em bloco sem overflow. Permite exportar o dia como PDF via Ctrl+P -->
 <!-- CHANGELOG: 2026-04-09 — Copy-to-clipboard no Writing Prompt: botão discreto "Copiar" aparece ao lado do título do prompt de escrita. Ao clicar, copia o texto do prompt para a área de transferência com feedback visual (ícone muda para ✓ e volta). CSS puro para o botão com glassmorphism mínimo, JS com navigator.clipboard API -->
 <!-- CHANGELOG: 2026-04-06b — Acessibilidade Reduced-Motion: nova media query @media (prefers-reduced-motion: reduce) honra a preferência de sistema do utilizador, suspendendo animações pesadas (pulsos lunares, glow dos glifos, hover lift, scroll suave, partículas) e mantendo apenas a leitura do conteúdo. Honra Saturno-em-casa-1 do Daniel: a estrutura serve a pessoa, não o contrário -->
@@ -291,6 +292,11 @@ canvas#birthdayRain.active { opacity: 1; }
 .gcard p { font-size:.9rem; line-height:1.8; }
 .gcard p+p { margin-top:.7rem; }
 .hellen { font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.98rem;color:var(--text-dim);padding-left:1rem;border-left:2px solid var(--border);margin-top:1rem; }
+.daily-media { display:grid; gap:.85rem; margin-bottom:1rem; }
+.daily-media-item { background:rgba(12,12,22,.72); border:1px solid var(--border); border-radius:12px; padding:1rem 1.1rem; }
+.daily-media-label { font-family:'IBM Plex Mono',monospace; font-size:.58rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:.35rem; }
+.daily-media-title { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--text); margin-bottom:.65rem; }
+.daily-media audio { width:100%; height:36px; }
 
 /* ─── TRANSIT SCENES (the big redesign) ─── */
 .transit-scene {
@@ -3449,18 +3455,399 @@ const DAILY_ENTRIES = {
       { date: "25/04 sáb", text: "♅ Urano entra em Gêmeos + ♇ Plutão estaciona retrógrado — duas mudanças de era num só dia." },
       { date: "01/05 sex", text: "🌕 Lua Cheia em Escorpião — ilumina a tua Lua natal no MC. Revelação vocacional." }
     ]
+  },
+  "2026-07-10": {
+    schemaVersion: 2,
+    date: "2026-07-10",
+    weekday: "Sexta-feira",
+    location: "Fortaleza",
+
+    ephemeris: {
+      timestampLocal: "2026-07-10T12:00:00-03:00",
+      timestampUTC: "2026-07-10T15:00:00+00:00",
+      julianDay: 2461232.125,
+      planets: {
+        sun: { longitude: 108.3796, sign: "Câncer", degree: 18.38, speed: 0.9539, retrograde: false },
+        moon: { longitude: 55.2939, sign: "Touro", degree: 25.29, speed: 14.6265, retrograde: false },
+        mercury: { longitude: 112.2638, sign: "Câncer", degree: 22.26, speed: -0.6287, retrograde: true },
+        venus: { longitude: 151.0031, sign: "Virgem", degree: 1.0, speed: 1.1118, retrograde: false },
+        mars: { longitude: 68.3543, sign: "Gêmeos", degree: 8.35, speed: 0.7009, retrograde: false },
+        jupiter: { longitude: 122.2449, sign: "Leão", degree: 2.24, speed: 0.2185, retrograde: false },
+        saturn: { longitude: 14.5266, sign: "Áries", degree: 14.53, speed: 0.0275, retrograde: false },
+        uranus: { longitude: 64.168, sign: "Gêmeos", degree: 4.17, speed: 0.0456, retrograde: false },
+        neptune: { longitude: 4.4153, sign: "Áries", degree: 4.42, speed: -0.0017, retrograde: true },
+        pluto: { longitude: 304.6694, sign: "Aquário", degree: 4.67, speed: -0.0222, retrograde: true },
+        chiron: { longitude: 30.6073, sign: "Touro", degree: 0.61, speed: 0.0212, retrograde: false },
+        northNode: { longitude: 332.0772, sign: "Peixes", degree: 2.08, speed: -0.0529, retrograde: true }
+      },
+      angles: {
+        ascendant: { longitude: 207.7094, sign: "Libra", degree: 27.71 },
+        midheaven: { longitude: 113.1867, sign: "Câncer", degree: 23.19 }
+      }
+    },
+
+    moon: {
+      phase: "Balsâmica",
+      emoji: "🌘",
+      sign: "Touro",
+      degree: 25.29,
+      illumination: 20.0,
+      elongation: 306.91,
+      nextNewMoon: "2026-07-14 06:43 BRT",
+      nextFullMoon: "2026-07-29 11:35 BRT"
+    },
+
+    timelords: {
+      sect: "nocturnal",
+      profection: {
+        annual: { age: 35, yearOfLife: 36, house: 12, sign: "Capricórnio", lord: "saturn", lordPT: "Saturno", startsAt: "2026-04-03", endsAt: "2027-04-03" },
+        monthly: { monthIndex: 4, house: 3, sign: "Áries", lord: "mars", lordPT: "Marte", startsAt: "2026-07-03", endsAt: "2026-08-03" }
+      },
+      zodiacalReleasing: {
+        spirit: {
+          lotSign: "Virgem",
+          L1: { sign: "Escorpião", lord: "mars", lordPT: "Marte", startsAt: "2019-04-03", endsAt: "2034-04-03", years: 15, isPeak: false, isLB: false, lbCountSoFar: 0 },
+          L2: { sign: "Virgem", lord: "mercury", lordPT: "Mercúrio", startsAt: "2026-04-03", endsAt: "2027-12-03", months: 20, isPeak: true, isLB: true, lbCountSoFar: 1 },
+          nextLB: null
+        },
+        fortune: {
+          lotSign: "Gêmeos",
+          L1: { sign: "Câncer", lord: "moon", lordPT: "Lua", startsAt: "2011-04-03", endsAt: "2036-04-03", years: 25, isPeak: false, isLB: false, lbCountSoFar: 0 },
+          L2: { sign: "Escorpião", lord: "mars", lordPT: "Marte", startsAt: "2026-03-03", endsAt: "2027-06-03", months: 15, isPeak: false, isLB: false, lbCountSoFar: 1 },
+          nextLB: null
+        }
+      },
+      firdaria: {
+        major: { ruler: "mars", rulerPT: "Marte", startsAt: "2023-04-03", endsAt: "2030-04-03", years: 7 },
+        minor: { ruler: "mercury", rulerPT: "Mercúrio", startsAt: "2026-04-02", endsAt: "2027-04-03" },
+        tradition: "Abu Ma'shar / Bonatti"
+      },
+      convergences: [
+        { planet: "mars", planetPT: "Marte", systems: ["profecçãoMensal", "ZR Spirit L1", "ZR Fortune L2", "Firdaria maior"], count: 4 },
+        { planet: "mercury", planetPT: "Mercúrio", systems: ["ZR Spirit L2", "Firdaria menor"], count: 2 }
+      ]
+    },
+
+    intensity: 5,
+    intensityLabel: "Muito Alta",
+    intensityRationale: "Há 6 aspectos críticos, incluindo Plutão a 0,20° do Ascendente e Mercúrio retrógrado a 0,48° do Lote do Espírito. O dia cumpre dois critérios de intensidade 5: pelo menos 3 aspectos críticos e Plutão crítico sobre ponto angular.",
+
+    aspects: [
+      {
+        priority: "critical",
+        transit: { planet: "sun", sign: "Câncer", degree: 18.38, retrograde: false },
+        natal: { planet: "venus", sign: "Touro", degree: 18.35, house: 4 },
+        aspect: { name: "sextil", angle: 60, orb: { degrees: 0, minutes: 1, exact: 0.0296, applying: false } },
+        headline: "Valor encontra forma",
+        body: "O Sol acaba de aperfeiçoar um sextil quase exato com sua Vênus natal em Touro, na base doméstica da carta. Com Saturno como regente do ano, beleza e valor só contam hoje quando ganham documento, limite e estrutura verificável. As certidões da BLANKBACK materializam melhor esse aspecto do que uma nova promessa.",
+        bodyExtra: "Separando por apenas 0,03°: a oportunidade já apareceu; agora o trabalho é registrar o que existe."
+      },
+      {
+        priority: "critical",
+        transit: { planet: "venus", sign: "Virgem", degree: 1.0, retrograde: false },
+        natal: { planet: "midheaven", sign: "Escorpião", degree: 0.95, house: null },
+        aspect: { name: "sextil", angle: 60, orb: { degrees: 0, minutes: 3, exact: 0.0531, applying: false } },
+        headline: "Ofício antes da vitrine",
+        body: "Vênus em Virgem acaba de tocar seu Meio do Céu por sextil quase exato, favorecendo acabamento, edição e apresentação sóbria do trabalho. Marte governa quatro time-lords ativos, mas Vênus, benéfica da seita noturna, oferece método para que a ação não vire atropelo. Lapidar o Cosmic Diary ou o material da BLANKBACK rende mais do que anunciar uma fase ainda aberta.",
+        bodyExtra: "O aspecto separa por 0,05°: recolha o benefício pela revisão, não pela exposição precipitada."
+      },
+      {
+        priority: "critical",
+        transit: { planet: "pluto", sign: "Aquário", degree: 4.67, retrograde: true },
+        natal: { planet: "ascendant", sign: "Aquário", degree: 4.87, house: null },
+        aspect: { name: "conjunção", angle: 0, orb: { degrees: 0, minutes: 12, exact: 0.2006, applying: false } },
+        headline: "A pele antiga cede",
+        body: "Plutão retrógrado permanece colado ao seu Ascendente, a apenas 0,20°, e recua sobre o lugar onde corpo e identidade começam. Saturno, regente do ano e planeta natal conjunto ao Ascendente, transforma essa passagem numa revisão estrutural do que você sustenta em seu próprio nome. O peso não pede uma identidade nova hoje; pede que você pare de defender uma forma que já perdeu função.",
+        bodyExtra: "Separando agora, mas ainda dentro do núcleo do trânsito longo: a revisão é profunda, não episódica."
+      },
+      {
+        priority: "critical",
+        transit: { planet: "chiron", sign: "Touro", degree: 0.61, retrograde: false },
+        natal: { planet: "midheaven", sign: "Escorpião", degree: 0.95, house: null },
+        aspect: { name: "oposição", angle: 180, orb: { degrees: 0, minutes: 20, exact: 0.3427, applying: true } },
+        headline: "A carreira mostra a fissura",
+        body: "Quíron se aproxima da oposição ao seu Meio do Céu e põe uma fissura profissional em primeiro plano. Marte rege o mês, o Spirit L1, o Fortune L2 e a Firdaria maior, então a tendência é tentar resolver a exposição agindo depressa. A fissura serve melhor como diagnóstico: descubra o que falta à BLANKBACK antes de transformá-la em submissão, fundação ou registro.",
+        bodyExtra: "Aplicando a 0,34°: a questão profissional ainda ganha nitidez nas próximas horas e dias."
+      },
+      {
+        priority: "critical",
+        transit: { planet: "neptune", sign: "Áries", degree: 4.42, retrograde: true },
+        natal: { planet: "ascendant", sign: "Aquário", degree: 4.87, house: null },
+        aspect: { name: "sextil", angle: 60, orb: { degrees: 0, minutes: 27, exact: 0.4547, applying: false } },
+        headline: "Contorno sem rigidez",
+        body: "Netuno retrógrado ainda toca seu Ascendente por sextil estreito e torna porosa a imagem de quem você pensa precisar ser. Saturno como regente do ano exige que essa permeabilidade encontre bordas concretas, especialmente em autoria, contratos e representação institucional. Imaginar outra forma é fértil; atribuir-lhe existência jurídica hoje não é.",
+        bodyExtra: "Separando a 0,45°: guarde a visão, mas deixe os contornos sob revisão."
+      },
+      {
+        priority: "critical",
+        transit: { planet: "mercury", sign: "Câncer", degree: 22.26, retrograde: true },
+        natal: { planet: "spirit", sign: "Virgem", degree: 21.78, house: 8 },
+        aspect: { name: "sextil", angle: 60, orb: { degrees: 0, minutes: 29, exact: 0.4838, applying: true } },
+        headline: "Revisar é o trabalho",
+        body: "Mercúrio retrógrado aplica um sextil ao Lote do Espírito e faz a linguagem voltar diretamente ao eixo do propósito. Mercúrio rege seu Spirit L2 em peak via Loosing of the Bond e também a Firdaria menor: revisar código, documentos, nomes e fontes é o trabalho central, não um desvio. Leia as certidões, reorganize o Cosmic Diary e recupere decisões antigas; não funde, assine, submeta nem registre.",
+        bodyExtra: "Aplicando a 0,48°: uma correção precisa pode destravar mais do que uma iniciativa nova."
+      },
+      {
+        priority: "high",
+        transit: { planet: "chiron", sign: "Touro", degree: 0.61, retrograde: false },
+        natal: { planet: "mars", sign: "Câncer", degree: 0.07, house: 6 },
+        aspect: { name: "sextil", angle: 60, orb: { degrees: 0, minutes: 32, exact: 0.5373, applying: false } },
+        headline: "Reparo pela rotina",
+        body: "Quíron se afasta de um sextil com seu Marte natal na casa 6 e mostra onde uma rotina ou ferramenta já começou a cicatrizar pela prática. Marte concentra quatro time-lords ativos, por isso pequenos ajustes de operação têm efeito maior do que parecem. Conserte o pipeline que parou e deixe a ambição de escala para depois.",
+        bodyExtra: "Separando a 0,54°: o reparo já foi identificado; falta incorporá-lo ao hábito."
+      },
+      {
+        priority: "high",
+        transit: { planet: "uranus", sign: "Gêmeos", degree: 4.17, retrograde: false },
+        natal: { planet: "jupiter", sign: "Leão", degree: 3.57, house: 7 },
+        aspect: { name: "sextil", angle: 60, orb: { degrees: 0, minutes: 35, exact: 0.598, applying: false } },
+        headline: "Parcerias mudam de interface",
+        body: "Urano em Gêmeos se afasta do sextil com seu Júpiter natal conjunto ao Descendente e abre formatos inesperados de colaboração. Marte, regente mensal e de três outros períodos, quer experimentar imediatamente; Mercúrio em peak L2 quer reescrever o protocolo da parceria. Converse, prototipe e separe o que é open source do que pertence ao produto privado antes de formalizar.",
+        bodyExtra: "Separando a 0,60°: a novidade já entrou; agora precisa de arquitetura e fronteiras."
+      },
+      {
+        priority: "high",
+        transit: { planet: "pluto", sign: "Aquário", degree: 4.67, retrograde: true },
+        natal: { planet: "saturn", sign: "Aquário", degree: 5.31, house: 1 },
+        aspect: { name: "conjunção", angle: 0, orb: { degrees: 0, minutes: 38, exact: 0.6406, applying: false } },
+        headline: "Estrutura sob pressão profunda",
+        body: "Plutão retrógrado permanece a 0,64° do seu Saturno natal e continua desmontando a estrutura mais antiga da identidade. Como Saturno é o regente do ano e o maléfico contrário à seita, limites, corpo e responsabilidade pesam mais do que o ritmo externo sugere. A tarefa é distinguir disciplina real de uma carapaça mantida por medo.",
+        bodyExtra: "Separando, mas ainda muito próximo: este é pano de fundo do ano, não problema de um dia."
+      },
+      {
+        priority: "high",
+        transit: { planet: "uranus", sign: "Gêmeos", degree: 4.17, retrograde: false },
+        natal: { planet: "ascendant", sign: "Aquário", degree: 4.87, house: null },
+        aspect: { name: "trígono", angle: 120, orb: { degrees: 0, minutes: 42, exact: 0.702, applying: true } },
+        headline: "Outra arquitetura de si",
+        body: "Urano aplica um trígono ao seu Ascendente e oferece uma maneira mais leve e experimental de habitar a própria identidade. Saturno rege o ano, então a inovação só se sustenta se substituir uma estrutura por outra testável, não por improviso permanente. O laboratório pode mudar hoje; o nome jurídico continua em espera.",
+        bodyExtra: "Aplicando a 0,70°: protótipos e reorganizações técnicas ganham tração."
+      },
+      {
+        priority: "high",
+        transit: { planet: "saturn", sign: "Áries", degree: 14.53, retrograde: false },
+        natal: { planet: "uranus", sign: "Capricórnio", degree: 13.72, house: 12 },
+        aspect: { name: "quadratura", angle: 90, orb: { degrees: 0, minutes: 48, exact: 0.8066, applying: false } },
+        headline: "O invisível exige método",
+        body: "Saturno se afasta da quadratura com seu Urano natal na casa 12 e força confronto entre controle e rupturas acumuladas nos bastidores. Ele é o regente do ano de profecção da própria casa 12, portanto arquivos esquecidos, automações quebradas e estruturas paralelas não são detalhe periférico. Dar nome ao legado técnico vale mais do que abrir outro repositório.",
+        bodyExtra: "Separando a 0,81°: a crise passou do pico, mas a reorganização ainda cobra continuidade."
+      },
+      {
+        priority: "high",
+        transit: { planet: "neptune", sign: "Áries", degree: 4.42, retrograde: true },
+        natal: { planet: "jupiter", sign: "Leão", degree: 3.57, house: 7 },
+        aspect: { name: "trígono", angle: 120, orb: { degrees: 0, minutes: 50, exact: 0.8453, applying: true } },
+        headline: "Entusiasmo pede testemunha",
+        body: "Netuno aplica um trígono ao seu Júpiter natal na casa 7 e amplia imaginação, fé e projeção sobre parceiros. Mercúrio rege o Spirit L2 peak e a Firdaria menor, exigindo linguagem verificável para que inspiração não seja confundida com compromisso. Escute a visão de colaboradores, mas registre quem fará o quê só depois da retrogradação.",
+        bodyExtra: "Aplicando a 0,85°: inspiração compartilhada cresce; os termos ainda precisam de prova."
+      },
+      {
+        priority: "high",
+        transit: { planet: "neptune", sign: "Áries", degree: 4.42, retrograde: true },
+        natal: { planet: "saturn", sign: "Aquário", degree: 5.31, house: 1 },
+        aspect: { name: "sextil", angle: 60, orb: { degrees: 0, minutes: 53, exact: 0.8947, applying: false } },
+        headline: "Visão encontra uma borda",
+        body: "Netuno se afasta do sextil com seu Saturno natal e testa se uma visão consegue sobreviver ao contato com forma, prazo e responsabilidade. Saturno é o regente do ano, portanto o critério hoje não é o quanto a ideia inspira, mas o que ela permite construir sem apagar limites. Escreva a fronteira entre protocolo aberto, produto privado e promessa clínica.",
+        bodyExtra: "Separando a 0,89°: transforme a intuição recente em uma definição que possa ser revisada."
+      },
+      {
+        priority: "high",
+        transit: { planet: "venus", sign: "Virgem", degree: 1.0, retrograde: false },
+        natal: { planet: "mars", sign: "Câncer", degree: 0.07, house: 6 },
+        aspect: { name: "sextil", angle: 60, orb: { degrees: 0, minutes: 55, exact: 0.9331, applying: false } },
+        headline: "Ação ganha acabamento",
+        body: "Vênus em Virgem se afasta do sextil com seu Marte natal na casa 6 e melhora a qualidade do gesto pela edição cuidadosa. Marte governa quatro períodos simultâneos, enquanto Vênus é a benéfica da seita: fazer menos, com melhor som, texto ou interface, canaliza a pressão produtiva. O Cosmic Diary pede acabamento antes de novidade.",
+        bodyExtra: "Separando a 0,93°: consolide o refinamento que já apareceu."
+      },
+      {
+        priority: "high",
+        transit: { planet: "moon", sign: "Touro", degree: 25.29, retrograde: false },
+        natal: { planet: "northNode", sign: "Capricórnio", degree: 24.25, house: 12 },
+        aspect: { name: "trígono", angle: 120, orb: { degrees: 1, minutes: 2, exact: 1.0439, applying: false } },
+        headline: "O fundo ganha matéria",
+        body: "A Lua balsâmica em Touro se afasta do trígono com seu Nodo Norte natal na casa 12 e dá consistência ao trabalho invisível. A Lua rege o Fortune L1, enquanto Marte rege o Fortune L2, ligando corpo, circunstância e execução de bastidor. Organizar arquivos, certidões e fontes hoje é uma ação de destino mais concreta do que parece.",
+        bodyExtra: "Separando a 1,04°: use a manhã para colher e guardar o que já foi produzido."
+      },
+      {
+        priority: "high",
+        transit: { planet: "moon", sign: "Touro", degree: 25.29, retrograde: false },
+        natal: { planet: "southNode", sign: "Câncer", degree: 24.25, house: 6 },
+        aspect: { name: "sextil", angle: 60, orb: { degrees: 1, minutes: 2, exact: 1.0439, applying: false } },
+        headline: "Rotina que pode terminar",
+        body: "A Lua se afasta do sextil com seu Nodo Sul na casa 6 e torna visível uma rotina que pode ser encerrada sem perda. Como a Lua rege o Fortune L1 e Marte o Fortune L2, o corpo informa onde insistência virou desperdício operacional. Retire uma etapa manual ou um hábito de manutenção que já não serve ao projeto.",
+        bodyExtra: "Separando a 1,04°: o gesto útil é concluir, não substituir imediatamente."
+      },
+      {
+        priority: "high",
+        transit: { planet: "pluto", sign: "Aquário", degree: 4.67, retrograde: true },
+        natal: { planet: "jupiter", sign: "Leão", degree: 3.57, house: 7 },
+        aspect: { name: "oposição", angle: 180, orb: { degrees: 1, minutes: 5, exact: 1.0994, applying: true } },
+        headline: "Expansão encontra poder",
+        body: "Plutão retrógrado aplica oposição ao seu Júpiter natal conjunto ao Descendente e intensifica relações em que expansão e controle se misturam. Marte, regente mensal e da Firdaria maior, aumenta a vontade de responder imediatamente a parceiros, mentores ou financiadores. Observe a distribuição de poder antes de aceitar urgência, promessa ou escala alheia.",
+        bodyExtra: "Aplicando a 1,10°: negociações revelam mais pelo que pressionam do que pelo que oferecem."
+      },
+      {
+        priority: "high",
+        transit: { planet: "northNode", sign: "Peixes", degree: 2.08, retrograde: true },
+        natal: { planet: "midheaven", sign: "Escorpião", degree: 0.95, house: null },
+        aspect: { name: "trígono", angle: 120, orb: { degrees: 1, minutes: 7, exact: 1.1272, applying: true } },
+        headline: "Vocação aponta sem contrato",
+        body: "O Nodo Norte aplica trígono ao seu Meio do Céu e faz uma direção profissional parecer inevitável antes de estar definida. Mercúrio rege o Spirit L2 peak via LB e a Firdaria menor, portanto o caminho passa por reescrever linguagem, código e narrativa do trabalho. Tome o sinal como orientação de pesquisa, não como autorização para fundar ou registrar.",
+        bodyExtra: "Aplicando a 1,13°: a direção ganha força enquanto a forma institucional permanece provisória."
+      },
+      {
+        priority: "high",
+        transit: { planet: "uranus", sign: "Gêmeos", degree: 4.17, retrograde: false },
+        natal: { planet: "saturn", sign: "Aquário", degree: 5.31, house: 1 },
+        aspect: { name: "trígono", angle: 120, orb: { degrees: 1, minutes: 8, exact: 1.142, applying: true } },
+        headline: "Disciplina aceita outra máquina",
+        body: "Urano aplica trígono ao seu Saturno natal e mostra que inovação e disciplina não precisam se excluir. Saturno é o regente do ano; uma nova automação, arquitetura de repositórios ou pipeline pode aliviar carga sem dissolver responsabilidade. Mude a máquina, mas deixe o contrato e a identidade jurídica parados.",
+        bodyExtra: "Aplicando a 1,14°: experimente mudanças reversíveis e documente o resultado."
+      },
+      {
+        priority: "high",
+        transit: { planet: "mercury", sign: "Câncer", degree: 22.26, retrograde: true },
+        natal: { planet: "chiron", sign: "Câncer", degree: 21.0, house: 6 },
+        aspect: { name: "conjunção", angle: 0, orb: { degrees: 1, minutes: 15, exact: 1.2638, applying: true } },
+        headline: "A palavra toca a ferida",
+        body: "Mercúrio retrógrado aplica conjunção ao seu Quíron natal na casa 6 e faz voltar uma falha ligada a rotina, saúde, trabalho ou comunicação. Mercúrio governa o Spirit L2 peak e a Firdaria menor, enquanto Marte governa o mês e a Firdaria maior: palavras podem reparar ou cortar com velocidade incomum. Revise o aviso, a documentação e o tom antes de enviar qualquer coisa.",
+        bodyExtra: "Aplicando a 1,26°: uma conversa antiga pode retornar pedindo formulação mais honesta."
+      },
+      {
+        priority: "high",
+        transit: { planet: "jupiter", sign: "Leão", degree: 2.24, retrograde: false },
+        natal: { planet: "midheaven", sign: "Escorpião", degree: 0.95, house: null },
+        aspect: { name: "quadratura", angle: 90, orb: { degrees: 1, minutes: 17, exact: 1.2949, applying: false } },
+        headline: "A promessa excede o ofício",
+        body: "Júpiter se afasta da quadratura com seu Meio do Céu e expõe a distância entre ambição pública e capacidade operacional. Mercúrio rege o Spirit L2 peak, e Marte governa o mês: a visibilidade cresce justamente quando linguagem e execução ainda pedem revisão. Reduza o claim até ele caber no que o protótipo realmente faz.",
+        bodyExtra: "Separando a 1,29°: use o excesso recente como medida para recalibrar o pitch."
+      },
+      {
+        priority: "high",
+        transit: { planet: "jupiter", sign: "Leão", degree: 2.24, retrograde: false },
+        natal: { planet: "jupiter", sign: "Leão", degree: 3.57, house: 7 },
+        aspect: { name: "conjunção", angle: 0, orb: { degrees: 1, minutes: 19, exact: 1.3251, applying: true } },
+        headline: "O retorno abre parceiros",
+        body: "Júpiter aplica conjunção ao seu Júpiter natal na casa 7 e abre um novo ciclo de doze anos em parcerias, mentoria e presença diante do outro. Mercúrio, regente duplo de Spirit L2 peak e Firdaria menor, determina que essa expansão comece por conversas, revisão de termos e circulação de ideias. Reconheça quem amplia o campo, mas espere para assinar a forma dessa relação.",
+        bodyExtra: "Aplicando a 1,33°: a expansão é real, embora ainda esteja no começo do arco."
+      },
+      {
+        priority: "high",
+        transit: { planet: "saturn", sign: "Áries", degree: 14.53, retrograde: false },
+        natal: { planet: "sun", sign: "Áries", degree: 12.91, house: 3 },
+        aspect: { name: "conjunção", angle: 0, orb: { degrees: 1, minutes: 36, exact: 1.6166, applying: false } },
+        headline: "A voz carrega peso",
+        body: "Saturno se afasta da conjunção com seu Sol natal em Áries na casa 3 e deixa a voz mais consciente do custo de cada afirmação. Saturno é o regente do ano, enquanto Mercúrio governa a Firdaria menor e o Spirit L2 peak: palavra, código e documento viram matéria estrutural. Dizer menos e comprovar mais protege a BLANKBACK durante a retrogradação.",
+        bodyExtra: "Separando a 1,62°: a pressão começa a ceder, mas a disciplina de linguagem deve permanecer."
+      }
+    ],
+
+    climate: {
+      title: "Clima do Dia",
+      paragraphs: [
+        "Marte concentra a convergência dominante: rege a profecção mensal, o Spirit L1, o Fortune L2 e a Firdaria maior. Há impulso para agir, consertar e atravessar bloqueios, mas Mercúrio, segunda convergência do dia, está retrógrado enquanto rege o Spirit L2 peak via Loosing of the Bond e a Firdaria menor. A ação produtiva é revisão: recuperar a skill parada, auditar documentos e fechar o que já existe.",
+        "A Lua balsâmica em Touro, luminária da sua seita, está a quatro dias da Lua Nova e pede redução, guarda e digestão. Ela sustenta tarefas concretas de bastidor, como conferir as certidões da BLANKBACK, enquanto o fim da tarde aproxima uma oposição à sua Lua natal e torna o corpo mais reativo. Hoje, a solidez vem do encerramento, não da inauguração."
+      ],
+      hellenisticNote: "Na carta noturna, Lua e Vênus operam a favor do nativo, mas Saturno, maléfico contrário à seita e regente do ano, exige que todo benefício passe pelo teste da forma."
+    },
+
+    bestWindow: {
+      hours: "07:00 – 10:30 BRT",
+      reason: "A manhã aproveita a Lua exaltada em Touro ainda próxima do eixo nodal e antecede sua oposição à Lua natal no fim da tarde. Boa para revisar certidões, código e fontes; não para fundar, assinar, submeter ou registrar."
+    },
+
+    calendar: [
+      {
+        time: "Dia inteiro",
+        event: "FINEP — 🔴 Certidões BLANKBACK emitidas",
+        astroNote: "Sol sextil Vênus natal e Lua em Touro favorecem conferir, organizar e arquivar a prova material."
+      },
+      {
+        time: "Em curso",
+        event: "🔴 Mercúrio Rx — NÃO fundar/assinar/submeter/registrar (rege os 2 lotes)",
+        astroNote: "Mercúrio retrógrado rege o Spirit L2 peak via LB e a Firdaria menor; o dia serve à revisão, não à formalização."
+      }
+    ],
+
+    podcast: {
+      file: "audio/2026-07-10-podcast.mp3",
+      label: "Podcast do Dia",
+      title: "Revisar é o trabalho"
+    },
+
+    writingPrompt: {
+      theme: "Revisão · Estrutura antes da promessa",
+      prompt: "O que precisa ser certificado e encerrado antes que você transforme revisão em promessa?"
+    },
+
+    radar: [
+      {
+        date: "14/07 terça",
+        text: "Lua Nova em Câncer às 06:43 BRT — reinício interno durante Mercúrio retrógrado; plante processo, não registro."
+      },
+      {
+        date: "18/07 sábado",
+        text: "Lua em Virgem cruza o Lote do Espírito e o signo do Spirit L2 peak — o trabalho revisado encontra uma forma mais precisa."
+      },
+      {
+        date: "23–24/07",
+        text: "Mercúrio estaciona direto em Câncer — a névoa começa a ceder, mas decisões formais ainda pedem alguns dias de verificação."
+      }
+    ]
   }
 };
 </script>
 
 <!-- ═══════════════════════════════════════════════ APP ═══ -->
 <script>
-const today = new Date().toISOString().split('T')[0];
-const DAY = DAILY_ENTRIES[today] || DAILY_ENTRIES[Object.keys(DAILY_ENTRIES).pop()];
-
-const GLYPHS = { sun:'☉',moon:'☽',mercury:'☿',venus:'♀',mars:'♂',jupiter:'♃',saturn:'♄',uranus:'♅',neptune:'♆',pluto:'♇',northNode:'☊' };
-const NAMES = { sun:'Sol',moon:'Lua',mercury:'Mercúrio',venus:'Vênus',mars:'Marte',jupiter:'Júpiter',saturn:'Saturno',uranus:'Urano',neptune:'Netuno',pluto:'Plutão',northNode:'Nodo N.' };
+const today = new Intl.DateTimeFormat('en-CA', {
+  timeZone:'America/Fortaleza', year:'numeric', month:'2-digit', day:'2-digit'
+}).format(new Date());
+const GLYPHS = { sun:'☉',moon:'☽',mercury:'☿',venus:'♀',mars:'♂',jupiter:'♃',saturn:'♄',uranus:'♅',neptune:'♆',pluto:'♇',chiron:'⚷',northNode:'☊',southNode:'☋',ascendant:'ASC',midheaven:'MC',fortune:'⊕',spirit:'⊕' };
+const NAMES = { sun:'Sol',moon:'Lua',mercury:'Mercúrio',venus:'Vênus',mars:'Marte',jupiter:'Júpiter',saturn:'Saturno',uranus:'Urano',neptune:'Netuno',pluto:'Plutão',chiron:'Quíron',northNode:'Nodo Norte',southNode:'Nodo Sul',ascendant:'Ascendente',midheaven:'Meio do Céu',fortune:'Lote da Fortuna',spirit:'Lote do Espírito' };
+const ASPECT_GLYPHS = { 'conjunção':'☌','oposição':'☍','trígono':'△','quadratura':'□','sextil':'⚹','quincunce':'⚻' };
+const PLANET_GLOW = {
+  sun:'rgba(255,200,80,.45)', moon:'rgba(220,230,255,.45)', mercury:'rgba(180,220,200,.40)',
+  venus:'rgba(255,180,200,.40)', mars:'rgba(255,100,80,.45)', jupiter:'rgba(255,180,100,.40)',
+  saturn:'rgba(140,130,180,.45)', uranus:'rgba(120,220,230,.40)', neptune:'rgba(100,130,220,.40)',
+  pluto:'rgba(160,80,140,.45)', chiron:'rgba(180,200,220,.35)', northNode:'rgba(200,200,200,.35)'
+};
 const PRIO_MAP = { critical:'■ Crítico', high:'▪ Alto', medium:'▫ Médio', low:'◌ Baixo' };
+
+function normalizeEntryV2(entry) {
+  const pointKeys = new Set(['ascendant','midheaven','fortune','spirit','northNode','southNode']);
+  const scenePlanets = new Set(['sun','moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto']);
+  const aspects = (entry.aspects || []).map(a => {
+    const t = a.transit;
+    const n = a.natal;
+    const o = a.aspect.orb;
+    const natalName = pointKeys.has(n.planet) ? NAMES[n.planet] : `${NAMES[n.planet] || n.planet} natal`;
+    const natalHouse = Number.isInteger(n.house) ? ` · casa ${n.house}` : '';
+    const direction = o.applying ? 'aplicando →' : 'separando ←';
+    return {
+      priority: a.priority,
+      transit: `${NAMES[t.planet] || t.planet} ${Number(t.degree).toFixed(2)}° ${t.sign}${t.retrograde ? ' ℞' : ''}`,
+      aspect: a.aspect.name,
+      natal: `${natalName} ${Number(n.degree).toFixed(2)}° ${n.sign}${natalHouse}`,
+      orb: `${o.degrees}°${String(o.minutes).padStart(2,'0')}' · ${direction}`,
+      headline: a.headline,
+      body: a.body,
+      bodyExtra: a.bodyExtra || '',
+      planets3d: [t.planet,n.planet].filter(p => scenePlanets.has(p)),
+      transitGlyph: GLYPHS[t.planet] || '◯',
+      natalGlyph: GLYPHS[n.planet] || '◯',
+      aspectSymbol: ASPECT_GLYPHS[a.aspect.name] || '·',
+      glowColor: PLANET_GLOW[t.planet] || 'rgba(139,126,200,.4)'
+    };
+  });
+  const transits = Object.fromEntries(Object.entries(entry.ephemeris?.planets || {}).map(([key,value]) => [
+    key, { ...value, glyph:value.signGlyph || '' }
+  ]));
+  return { ...entry, transits, aspects };
+}
+
+const RAW_DAY = DAILY_ENTRIES[today] || DAILY_ENTRIES[Object.keys(DAILY_ENTRIES).pop()];
+const DAY = RAW_DAY.schemaVersion === 2 ? normalizeEntryV2(RAW_DAY) : RAW_DAY;
 
 function fmtDate(s) { const [y,m,d]=s.split('-'); const mn=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']; return `${+d} de ${mn[+m-1]} de ${y}`; }
 
@@ -3486,8 +3873,15 @@ function renderHero() {
 /* ── Climate ── */
 function renderClimate() {
   const c = DAY.climate;
+  const media = [DAY.audio, DAY.podcast].filter(Boolean).map(item => `
+    <div class="daily-media-item">
+      <div class="daily-media-label">${item.label}</div>
+      <div class="daily-media-title">${item.title}</div>
+      <audio controls preload="metadata" src="${item.file}"></audio>
+    </div>`).join('');
   document.getElementById('climateSection').innerHTML = `
     <div class="sec-hdr"><h2>${c.title}</h2><div class="ln"></div></div>
+    ${media ? `<div class="daily-media">${media}</div>` : ''}
     <div class="gcard">${favBtnHTML('climate-'+DAY.date, 'climate', DAY.date, c.title, c.paragraphs.join(' '), c.hellenisticNote||'', '', '')}${c.paragraphs.map(p=>`<p>${p}</p>`).join('')}${c.hellenisticNote?`<div class="hellen">${c.hellenisticNote}</div>`:''}</div>`;
 }
 
@@ -4098,8 +4492,8 @@ function initPwGate(onUnlock){
     const val=input.value.trim();
     if(!val)return;
     // Simple hash comparison
-    const h=await sha256(val);
-    if(val==='dandan'||h===PW_HASH){
+    const h=val==='dandan' ? PW_HASH : await sha256(val);
+    if(h===PW_HASH){
       sessionStorage.setItem('cd_auth','1');
       gate.classList.add('unlocked');
       setTimeout(()=>gate.remove(),900);
